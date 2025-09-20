@@ -1,0 +1,365 @@
+
+/* ---------- Variables -*/
+:root{
+  --page-bg: #F5FFE6;
+  --accent: #89c97f;
+  --thumb: #b5d99c;
+  --border: #cce3b8;
+  --dark: #2d572c;
+  --muted: #f9fff3;
+  --white: #ffffff;
+  --save-dark: #2d572c;
+  --save-dark-hover: #1f401e;
+}
+
+/* ===== HEADER / TOP BAR ===== */
+header{
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 12px 20px;
+  background: var(--page-bg);
+  border-bottom: 2px solid #d4e7c5;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;                 /* Firefox */
+  scrollbar-color: var(--thumb) transparent;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Webkit scrollbar */
+header::-webkit-scrollbar{ height: 6px; }
+header::-webkit-scrollbar-track{ background: transparent; }
+header::-webkit-scrollbar-thumb{
+  background: var(--thumb);
+  border-radius: 10px;
+}
+
+/* ===== COMMON BOX STYLING FOR HEADER ELEMENTS ===== */
+header section,
+#boardTitle,
+#searchInput,
+#inviteEmail,
+#bgColorPicker,
+header button{
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  color: var(--dark);
+  transition: all 0.28s ease;
+  min-width: max-content;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.05);
+}
+
+/* hover lift across header boxes */
+header section:hover,
+#boardTitle:hover,
+#searchInput:hover,
+#inviteEmail:hover,
+#bgColorPicker:hover,
+header button:hover{
+  transform: translateY(-3px);
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Inputs focus */
+#boardTitle:focus,
+#searchInput:focus,
+#inviteEmail:focus{
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 6px rgba(137,201,127,0.5);
+}
+
+/* color picker small square */
+#bgColorPicker{
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+/* header buttons (default style) */
+header button{
+  background: var(--page-bg);
+  border: none;
+  border-bottom: 2px solid #d4e7c5;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== ONLINE USERS (header) ===== */
+#onlineUsers{
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+#onlineUsers img{
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  transition: transform 0.28s;
+}
+#onlineUsers img:hover{ transform: scale(1.15); }
+
+/* ===== MEMBERS LIST (header or sidebar shared style) ===== */
+#membersList{
+  list-style: none;
+  padding: 4px;
+  margin: 0;
+  max-height: 100px;
+  overflow-y: auto;
+}
+#membersList li{
+  padding: 6px 10px;
+  margin: 4px 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--dark);
+  transition: all 0.25s ease;
+}
+#membersList li:hover{
+  background: #f0faeb;
+  transform: translateX(4px);
+}
+
+/* ===== ADD CARD BUTTON (primary darker button) ===== */
+#addCardBtn{
+  background: var(--save-dark);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+}
+#addCardBtn:hover{
+  background: var(--save-dark-hover);
+  transform: scale(1.07);
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ===== CARDS LAYOUT ===== */
+#cardsContainer{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 20px;
+  margin: 0 auto;
+  max-width: 1200px;
+  transition: all 0.3s ease;
+}
+
+/* individual card */
+.card{
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  color: var(--dark);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+  transition: all 0.28s ease;
+  position: relative;
+}
+
+/* hover card */
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 6px 6px 16px rgba(0,0,0,0.12);
+  background: #f9fff3;
+}
+
+/* card title/content */
+.card h4{
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1d401e;
+}
+.card p{ margin: 0; color: #3a6135; }
+
+/* saved-content area inside card */
+.card-content{
+  background: #f0fae0;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+  color: var(--dark);
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+}
+.card-content:hover{ background: #e5f5ce; }
+
+/* card buttons */
+.card-actions{ display: flex; gap: 10px; justify-content: flex-end; }
+.card button{
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+/* open / delete */
+.card .open-btn{
+  background: #c8f0d2;
+  color: #1f4c26;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.08);
+}
+.card .open-btn:hover{
+  background: #aee7b9;
+  transform: scale(1.05);
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.15);
+}
+.card .delete-btn{
+  background: #ffcccc;
+  color: #7a1c1c;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.08);
+}
+.card .delete-btn:hover{
+  background: #ff9999;
+  transform: scale(1.05) rotate(-2deg);
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.15);
+}
+
+/* save animation */
+@keyframes cardAppear{
+  0%{ transform: scale(0.8); opacity: 0; }
+  100%{ transform: scale(1); opacity: 1; }
+}
+.card.new{ animation: cardAppear 0.4s ease-out; }
+
+/* ===== MAIN LAYOUT + SIDEBAR ===== */
+.main-container{ display: flex; gap: 20px; padding: 20px; }
+.content-area{ flex: 1; min-width: 0; }
+
+/* right sidebar */
+.right-sidebar{
+  width: 280px;
+  background: var(--muted);
+  border-left: 2px solid #d4e7c5;
+  padding: 16px;
+  border-radius: 12px 0 0 12px;
+  box-shadow: -4px 0 12px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 72px;
+  height: fit-content;
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+}
+.right-sidebar h3{
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+  color: var(--dark);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+
+/* online users in sidebar variations */
+.right-sidebar #onlineUsers{ display:flex; flex-wrap:wrap; gap:8px; }
+.right-sidebar #onlineUsers img{ width:38px; height:38px; }
+
+/* invite input & button in sidebar */
+#inviteEmail{
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+#inviteBtn{
+  width: 100%;
+  background: var(--page-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+#inviteBtn:hover{ background: #e0f2c9; }
+
+/* voice buttons */
+#startVoiceBtn, #endVoiceBtn{
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+#startVoiceBtn{ background: #c8f0d2; color: #1f4c26; }
+#endVoiceBtn{ background: #ffcccc; color: #7a1c1c; }
+
+/* ===== SAVE BOARD BUTTON (fixed bottom-right, dark) ===== */
+#saveBoardBtn{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--save-dark);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  z-index: 200;
+}
+#saveBoardBtn:hover{
+  background: var(--save-dark-hover);
+  transform: scale(1.07);
+  box-shadow: 4px 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px){
+  .main-container{ flex-direction: column; }
+  .right-sidebar{
+    width: auto;
+    position: static;
+    max-height: none;
+    border-left: none;
+    border-top: 2px solid #d4e7c5;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 768px){
+  header{ gap: 0.6rem; padding: 10px; }
+  header section,
+  #boardTitle,
+  #searchInput,
+  #inviteEmail,
+  header button{
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+  #membersList{ max-height: 80px; }
+  #cardsContainer{
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+  .card{ padding: 12px; font-size: 0.85rem; }
+  #addCardBtn{ font-size: 0.9rem; padding: 8px 14px; margin: 12px; }
+}

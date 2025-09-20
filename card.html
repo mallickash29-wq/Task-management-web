@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Card with Attachments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="card-page">
+<div id="card">
+  <!-- Editable Title -->
+  <h2 id="cardTitle" contenteditable="true">Untitled Card</h2>
+  <button id="saveTitleBtn">💾 Save Title</button>
+
+  <!-- Cover Image -->
+  <div id="coverSection">
+    <img id="coverImage" src="" alt="No cover image" style="max-width: 300px; display: none; margin-top:10px;">
+    <br>
+    <input type="file" id="coverInput" accept="image/*">
+    <button id="saveCoverBtn">📷 Save Cover</button>
+  </div>
+
+  <!-- Description -->
+  <div id="descriptionSection" style="margin-top:20px;">
+    <h3>Description</h3>
+    <textarea id="descriptionInput" rows="5" cols="40" placeholder="Write description here..."></textarea>
+    <br>
+    <button id="saveDescriptionBtn">📝 Save Description</button>
+  </div>
+
+<!-- Attachments -->
+  <div id="attachmentsSection" style="margin-top:20px;">
+    <h3>Attachments (Base64)</h3>
+    <input type="file" id="attachmentInput" accept="*/*">
+    <button id="uploadAttachmentBtn">📎 Upload Attachment</button>
+    <ul id="attachmentsList"></ul>
+  </div>
+  <!-- Comments Section -->
+<div id="commentsSection" style="margin-top:20px;">
+  <h3>💬 Comments</h3>
+  <textarea id="commentInput" rows="3" cols="40" placeholder="Write a comment... Use @username and 😊"></textarea>
+  <br>
+  <button id="sendCommentBtn">📩 Send</button>
+  <ul id="commentsList"></ul>
+</div>
+
+<h3>Checklist</h3>
+<textarea id="checklistInput" placeholder="Add new item"></textarea>
+<button id="addChecklistBtn">➕ Add</button>
+<div id="progressContainer">
+  <progress id="progressBar" value="0" max="100"></progress>
+  <span id="progressText">0%</span>
+</div>
+<ul id="checklist"></ul>
+
+<h3>Assignees</h3>
+<input type="text" id="assigneeName" placeholder="Enter name">
+<input type="email" id="assigneeEmail" placeholder="Enter email">
+<button id="addAssigneeBtn">➕ Add</button>
+
+<ul id="assigneesList"></ul>
+
+<h3>Dependencies</h3>
+<input type="text" id="dependencyInput" placeholder="Enter card ID e.g. card2">
+<button id="addDependencyBtn">➕ Add Dependency</button>
+
+<ul id="dependenciesList"></ul>
+
+<div>
+  <h3>Due Date</h3>
+  <input type="date" id="dueDateInput">
+  <button id="saveDueDateBtn">Save Due Date</button>
+  <p id="dueDateDisplay"></p>
+</div>
+
+<h3>Labels / Tags</h3>
+<textarea id="labelInput" placeholder="Enter label name"></textarea>
+<input type="color" id="colorInput" value="#ff0000">
+<button id="addLabelBtn">➕ Add Label</button>
+
+<ul id="labelsList"></ul>
+
+<h3>Activity Log</h3>
+<ul id="activityList"></ul>
+<button id="clearActivityBtn">🗑️ Clear All Logs</button>
+
+
+</div>
+<button id="saveCardBtn">Save Card</button>
+<script type="module" src="./card.js"></script>
+</body>
+</html>

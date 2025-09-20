@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav id="topNavbar">
+    <!-- Logo -->
+    <div id="logo">
+      TaskMaster
+    </div>
+
+    <!-- Search Input -->
+    <input type="text" id="searchInput" placeholder="Search boards or cards..." />
+    
+    <!-- Notification Bell -->
+    <div id="notificationWrapper">
+      <button id="notificationBell">🔔</button>
+      <span id="notificationCount">0</span>
+    </div>
+
+  <!-- Profile Icon -->
+<div id="profileWrapper">
+  <button id="profileIcon">👤</button>
+</div>
+
+
+
+    <!-- Dark/Light Mode Toggle -->
+    <div id="themeWrapper">
+      <button id="themeToggle">🌙</button>
+    </div>
+  </nav>
+  
+  
+      <!-- Notification dropdown -->
+    <div id="notificationDropdown">
+      <ul id="notificationList"></ul>
+    </div>
+
+
+<ul id="profileDropdown" style="display: none;">
+  <li id="profileOption">Your Profile</li>
+  <li id="logoutOption">Logout</li>
+  <li id="deleteAccountOption">Delete Account</li>
+  <li id="leaderboardOption">Leaderboard</li>
+</ul>
+
+
+  <!-- Sidebar -->
+  <aside id="sidebar">
+    <!-- Workspace Switcher -->
+    <div class="sidebar-section">
+      <label for="workspaceSwitcher">Workspace</label>
+      <select id="workspaceSwitcher">
+        <option value="whiteboard">Whiteboard Area</option>
+        <option value="calendar">Calendar Area</option>
+        <option value="boards">Boards</option>
+        <option value="cards">Cards</option>
+      </select>
+    </div>
+
+    <!-- Template Wrapper -->
+    <div class="sidebar-section">
+      <label for="templateSelector">Templates</label>
+      <select id="templateSelector">
+        <option value="">Choose Template </option>
+        <option value="template1">📊 Project Plan</option>
+        <option value="template2">📅 Weekly Planner</option>
+        <option value="template3">✅ To-Do List</option>
+      </select>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div id="mainContent">
+    <!-- My Boards Section -->
+    <h2>My Boards</h2>
+    <div id="boardList"></div>
+    <button id="addBoardBtn">➕ Add New Board</button>
+
+    <div id="templateSection"></div>
+  </div>
+
+  <!-- Recently Opened Boards -->
+  <h2>Recently Opened Boards</h2>
+  <div id="recentBoards"></div>
+  <button id="clearRecentBtn">🗑 Clear Recently Opened</button>
+
+  <!-- Recent Activity -->
+  <div id="activityLogContainer">
+    <h3>📜 Recent Activity</h3>
+    <ul id="activityLog" style="list-style:none; padding-left:0;"></ul>
+    <button id="clearActivityBtn">🗑 Clear Activity</button>
+  </div>
+
+  <script src="dashboard.js" type="module"></script>
+</body>
+</html>

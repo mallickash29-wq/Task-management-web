@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task Board</title>
+   <link rel="stylesheet" href="board.css">
+   <link rel="stylesheet" href="style.css">
+  <script type="module" src="board.js" defer></script>
+  
+
+
+</head>
+<body>
+  <!-- Top Bar -->
+  <header>
+    <input id="boardTitle" value="Untitled Board" />
+    <button id="saveTitleBtn">💾 Save</button>
+    
+<!-- 🔹 Search Bar -->
+<section>
+  <input type="text" id="searchInput" placeholder="🔍 Search cards..." />
+</section>
+
+<!-- Background changer -->
+<section>
+  <input type="color" id="bgColorPicker" />
+  <button id="saveBgBtn">🎨 Save Background</button>
+</section>
+
+  </section>
+  </header>
+  <div class="main-container">
+  <!-- LEFT: Content area -->
+  <div class="content-area">
+    <button id="addCardBtn">➕ Add Card</button>
+    <div id="cardsContainer"></div>
+  </div>
+
+  <!-- RIGHT: Sidebar -->
+  <aside class="right-sidebar">
+    <h3>Online Users</h3>
+    <div id="onlineUsers"></div>
+
+    <h3>Invite Members</h3>
+    <input type="email" id="inviteEmail" placeholder="Enter email to invite" />
+    <button id="inviteBtn">➕ Invite</button>
+
+    <h3>Members</h3>
+    <ul id="membersList"></ul>
+
+    <h3>Voice Chat</h3>
+    <button id="startVoiceBtn">🎤 Start Voice Chat</button>
+    <button id="endVoiceBtn">❌ End</button>
+    <audio id="remoteAudio" autoplay></audio>
+  </aside>
+</div>
+  <!-- Cards Section -->
+<div id="cardsContainer"></div>
+<button id="saveBoardBtn">💾 Save Board</button>
+
+<!-- 🔹 Full Page Card Preview -->
+<div id="cardPreview" class="card-preview-page" style="display:none;">
+  <button id="closePreview">⬅ Back</button>
+  <button id="editCardBtn">✏️ Edit</button>
+
+  <h2 id="previewTitle">Loading...</h2>
+  <img id="previewCover" style="max-width:300px; display:none; margin:10px 0;">
+  <p id="previewDescription"></p>
+  <p id="previewDueDate"></p>
+  <div id="previewLabels"></div>
+
+  <!-- ✅ New Sections -->
+  <h3>Attachments</h3>
+  <div id="previewAttachments"></div>
+
+  <h3>Comments</h3>
+  <div id="previewComments"></div>
+
+  <h3>Checklist</h3>
+  <div id="previewChecklist"></div>
+
+  <h3>Assignee</h3>
+  <div id="previewAssignee"></div>
+
+  <h3>Dependencies</h3>
+  <div id="previewDependencies"></div>
+</div>
+
+
+</body>
+</html>

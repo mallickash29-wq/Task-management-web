@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile</title>
+      <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>User Profile</h2>
+
+  <!-- Profile Picture -->
+  <img id="profilePic" src="https://via.placeholder.com/120" alt="Profile Picture" width="120"><br>
+  <input type="file" id="profilePicInput"><br><br>
+
+  <!-- Editable Fields -->
+  <label>Name:</label>
+  <input type="text" id="userNameInput"><br><br>
+
+  <label>Email:</label>
+  <input type="email" id="userEmailInput" disabled> 
+  <br><br>
+
+  <button id="saveProfile">Save Profile</button>
+
+  <hr>
+
+  <!-- Task Stats -->
+  <p><strong>Total Tasks:</strong> <span id="totalTasks">0</span></p>
+  <p><strong>Completed Tasks:</strong> <span id="completedTasks">0</span></p>
+  <p><strong>Pending Tasks:</strong> <span id="pendingTasks">0</span></p>
+  <p><strong>Status:</strong> <span id="taskStatus"></span></p>
+
+  <!-- Link JS -->
+  <script type="module" src="profile.js"></script>
+</body>
+</html>

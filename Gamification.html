@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gamification Leaderboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Filters -->
+  <div>
+    <label for="boardFilter">Filter by Board:</label>
+    <select id="boardFilter">
+      <option value="all">All Boards</option>
+      <option value="whiteboard">Whiteboard</option>
+      <option value="tasks">Task Board</option>
+      <option value="notes">Notes</option>
+    </select>
+
+    <label for="timeFilter">Filter by Timeframe:</label>
+    <select id="timeFilter">
+      <option value="all">All Time</option>
+      <option value="today">Today</option>
+      <option value="weekly">This Week</option>
+      <option value="monthly">This Month</option>
+    </select>
+  </div>
+
+  <!-- Leaderboard -->
+  <h2>Leaderboard</h2>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>User</th>
+        <th>Points</th>
+        <th>Badges</th>
+      </tr>
+    </thead>
+    <tbody id="leaderboardBody">
+    </tbody>
+  </table>
+
+  <!-- Recent Achievements -->
+  <h2>Recent Achievements</h2>
+  <div id="achievementsList">
+    
+  </div>
+
+  <!-- Firebase + Logic -->
+  <script type="module" src="firebaseConfig.js"></script>
+  <script type="module" src="Gamification.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Whiteboard</title>
+        <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Left Toolbar -->
+    <div id="toolbar">
+      <button data-tool="pen">✏️</button>
+      <button data-tool="rect">⬛</button>
+      <button data-tool="circle">⚪</button>
+      <button data-tool="text">📝</button>
+      <hr>
+      <button id="undo">↩️</button>
+      <button id="redo">↪️</button>
+      <button id="shareLink">🔗</button>
+      <button id="exit">❌</button>
+    </div>
+
+    <!-- Whiteboard Canvas -->
+    <canvas id="whiteboard"></canvas>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module" src="./firebaseConfig.js"></script>
+  <script type="module" src="./whiteboard.js"></script>
+</body>
+</html>

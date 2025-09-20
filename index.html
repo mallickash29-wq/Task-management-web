@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting...</title>
+  <link rel="stylesheet" href="style.css"> <!-- tumhari CSS file ka link -->
+  <meta http-equiv="refresh" content="2; url=auth.html">
+  <style>
+    .redirect-page {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #e3ffe7, #d9e7ff);
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+      flex-direction: column;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    .redirect-box {
+      background: var(--white);
+      padding: 32px 28px;
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.15);
+      max-width: 380px;
+      width: 90%;
+      animation: slideUp 0.7s ease-out;
+    }
+    .redirect-box h2 {
+      color: var(--dark);
+      margin-bottom: 14px;
+      font-size: 22px;
+      font-weight: 700;
+      animation: popIn 0.5s ease-in-out;
+    }
+    .redirect-box p {
+      color: #333;
+      font-size: 15px;
+    }
+    .redirect-box a {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: #c8f0d2;
+      color: #1f4c26;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+    .redirect-box a:hover {
+      background: #aee6bb;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 18px rgba(31, 76, 38, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="redirect-page">
+    <div class="redirect-box">
+      <h2>Redirecting...</h2>
+      <p>Let's go to login page</p>
+      <a href="auth.html">Click here if not redirected</a>
+    </div>
+  </div>
+</body>
+</html>
